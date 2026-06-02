@@ -100,13 +100,18 @@
               MOVE AGENCIA IN WS-REG-CONTA TO WS-AGENCIA-ATUAL          
               MOVE ZEROS TO WS-SALDO-AGENCIA.                           
            ADD 1 TO WS-TOTAL-CONTAS.                                    
-           IF SALDO IN WS-REG-CONTA IS NOT NUMERIC                      
-              DISPLAY 'ALERTA: SALDO INVALIDO NA CONTA '                
-                      NUM-CONTA IN WS-REG-CONTA                         
-           ELSE                                                         
-              ADD SALDO IN WS-REG-CONTA TO WS-SALDO-TOTAL               
-              ADD SALDO IN WS-REG-CONTA TO WS-SALDO-AGENCIA             
-              PERFORM 3000-EXIBE-DETALHE.                               
+           IF SALDO IN WS-REG-CONTA IS NOT NUMERIC
+              DISPLAY 'ALERTA: SALDO INVALIDO '
+                      NUM-CONTA IN WS-REG-CONTA
+           ELSE
+              IF TIPO-CONTA IN WS-REG-CONTA = 'P'
+                 AND SALDO IN WS-REG-CONTA < ZEROS
+                 DISPLAY 'ALERTA: SALDO INVALIDO '
+                         NUM-CONTA IN WS-REG-CONTA
+              ELSE
+                 ADD SALDO IN WS-REG-CONTA TO WS-SALDO-TOTAL
+                 ADD SALDO IN WS-REG-CONTA TO WS-SALDO-AGENCIA
+                 PERFORM 3000-EXIBE-DETALHE.                              
            PERFORM 1000-LER-ARQUIVO.               
 
        3000-EXIBE-DETALHE.                                              

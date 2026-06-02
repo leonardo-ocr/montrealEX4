@@ -38,7 +38,7 @@ Além dos requisitos obrigatórios, implementei todos os desafios extras sugerid
 - Concatenação de arquivos: o `CONTAS.NOVAS.TXT` é concatenado ao arquivo principal antes da ordenação, dentro do próprio STEP01 do JCL.
 - Saldo total por agência: o programa controla a quebra de agência e grava o subtotal sempre que a agência muda, antes de iniciar o grupo seguinte.
 - Arquivo de saída: em vez de usar apenas `DISPLAY`, o relatório completo é gravado no dataset `HERC01.EXIT.TXT` com `LRECL=132`.
-- Validação de saldo inválido: antes de acumular qualquer valor, o programa verifica se o campo `SALDO` é numérico. Se não for, exibe um alerta com o número da conta problemática e segue o processamento normalmente.
+- Validação de saldo inválido: antes de acumular qualquer valor, o programa verifica se o campo `SALDO` é numérico. Se não for, exibe um alerta com o número da conta problemática e segue o processamento normalmente. Ele também diferencia o comportamento entre contas correntes e poupança. Saldo negativo em conta corrente é aceito, já que cheque especial existe. Já em conta poupança, o programa emite um alerta e ignora o registro, já que esse tipo de conta não permite saldo abaixo de zero.
 
 ---
 
